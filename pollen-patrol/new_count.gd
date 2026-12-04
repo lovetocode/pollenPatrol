@@ -270,7 +270,7 @@ func _on_end() -> void:
 func _finish_count() -> void:
 	running = false
 	end_edit.text = Store.now_12h()
-	DisplayServer.screen_set_keep_on(true)
+	DisplayServer.screen_set_keep_on(false)
 	_update_minutes()
 
 
