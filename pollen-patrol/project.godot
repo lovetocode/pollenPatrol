@@ -13,7 +13,7 @@ config_version=5
 config/name="PollenPatrol"
 run/main_scene="uid://dv57rroc3fxry"
 config/features=PackedStringArray("4.7", "Mobile")
-config/icon="res://icon.svg"
+config/icon="uid://bjrfxj50r36hh"
 
 [autoload]
 
