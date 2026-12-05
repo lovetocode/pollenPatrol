@@ -107,7 +107,7 @@ func _build_ui() -> void:
 	count_spin.min_value = 1
 	count_spin.max_value = 99
 	count_spin.value = 1
-	box.add_child(_label("Count number"))
+	box.add_child(_label("Number of flowers on the plant"))
 	box.add_child(count_spin)
 
 	box.add_child(HSeparator.new())
@@ -228,12 +228,8 @@ func _prefill() -> void:
 	var d := Time.get_date_dict_from_system()
 	var today := "%02d/%02d/%04d" % [d.month, d.day, d.year]
 	fields["date"].text = today
-	# Guess the next count number for today at the same location
-	var n := 0
-	for r in Store.records:
-		if r["date"] == today and r["location"] == fields["location"].text:
-			n += 1
-	count_spin.value = n + 1
+	if not Store.records.is_empty():
+		count_spin.value = Store.records[-1]["count_number"]
 
 
 func _total() -> int:
@@ -301,6 +297,7 @@ func _on_save() -> void:
 	var r := Store.blank_record()
 	for k in fields:
 		r[k] = fields[k].text.strip_edges()
+	count_spin.apply()
 	r["count_number"] = int(count_spin.value)
 	r["start_time"] = st
 	r["end_time"] = en
@@ -342,7 +339,7 @@ func _reset_for_next() -> void:
 	timer_label.remove_theme_color_override("font_color")
 	notes_edit.text = ""
 	no_poll_check.button_pressed = false
-	count_spin.value = count_spin.value + 1
+
 	
 func _load_record(r: Dictionary) -> void:
 	if r.is_empty():

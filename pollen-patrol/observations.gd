@@ -122,6 +122,7 @@ func _make_card(r: Dictionary) -> PanelContainer:
 	var id := int(r["id"])
 	v.add_child(_label("%s   %s to %s   (%s min)" % [r["date"], r["start_time"], r["end_time"], str(r["minutes"])]))
 	v.add_child(_label("%s - %s" % [r["location"], r["plant_type"]]))
+	v.add_child(_label("Flowers: %d" % r["count_number"]))
 	v.add_child(_label(_tally_text(r)))
 
 	var notes: String = r["notes"]
