@@ -58,7 +58,7 @@ func _process(_delta: float) -> void:
 		return
 	var secs := (Time.get_ticks_msec() - start_ms) / 1000
 	timer_label.text = "%d:%02d" % [secs / 60, secs % 60]
-	var col := Color(0.2, 0.75, 0.3) if secs >= MIN_SECONDS else Color(0.95, 0.7, 0.1)
+	var col := Color("006b1b") if secs >= MIN_SECONDS else Color("a33b00")
 	timer_label.add_theme_color_override("font_color", col)
 
 
@@ -107,6 +107,8 @@ func _build_ui() -> void:
 	count_spin.min_value = 1
 	count_spin.max_value = 99
 	count_spin.value = 1
+	box.add_child(_label("Count number"))
+	box.add_child(count_spin)
 
 	box.add_child(HSeparator.new())
 

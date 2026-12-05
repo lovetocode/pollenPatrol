@@ -10,10 +10,53 @@ var status_label: Label
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	theme = _sun_theme()
+	RenderingServer.set_default_clear_color(Color.WHITE)
+	_show_home()
+	OS.request_permissions() 
+
+
+func _sun_theme() -> Theme:
 	var t := Theme.new()
 	t.default_font_size = 34
-	theme = t
-	_show_home()
+	var ink := Color("111111")
+	var blue := Color("003a8c")
+
+	t.set_color("font_color", "Label", ink)
+
+	for type in ["Button", "CheckBox"]:
+		for c in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color"]:
+			t.set_color(c, type, Color.WHITE)
+		t.set_stylebox("normal", type, _box(blue))
+		t.set_stylebox("hover", type, _box(blue))
+		t.set_stylebox("pressed", type, _box(ink))
+		t.set_stylebox("hover_pressed", type, _box(ink))
+		t.set_stylebox("focus", type, StyleBoxEmpty.new())
+
+	for type in ["LineEdit", "TextEdit"]:
+		t.set_color("font_color", type, ink)
+		t.set_color("caret_color", type, ink)
+		t.set_color("font_placeholder_color", type, Color("555555"))
+		t.set_stylebox("normal", type, _box(Color.WHITE, ink))
+		t.set_stylebox("focus", type, _box(Color.TRANSPARENT, blue))
+
+	t.set_stylebox("panel", "PanelContainer", _box(Color.WHITE, ink))
+	t.set_stylebox("panel", "AcceptDialog", _box(Color.WHITE, ink))
+	var bold := FontVariation.new()
+	bold.base_font = ThemeDB.fallback_font
+	bold.variation_embolden = 0.8
+	t.default_font = bold
+	return t
+
+
+func _box(fill: Color, border := Color("111111")) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = fill
+	s.border_color = border
+	s.set_border_width_all(3)
+	s.set_corner_radius_all(10)
+	s.set_content_margin_all(14)
+	return s
 
 
 func _show(screen: Control) -> void:
@@ -91,6 +134,9 @@ func _open_observations() -> void:
 
 
 func _export() -> void:
+	if Store.records.is_empty():
+		status_label.text = "Nothing to export yet. Save a count first."
+		return
 	var path := Store.export_csv()
 	if path == "":
 		status_label.text = "Export failed. Check storage permission."
